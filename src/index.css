@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #07040f;
+    --bg-secondary: #0d071c;
+    --surface-card: rgba(20, 11, 40, 0.78);
+    --brand-pink: #ec1892;
+    --brand-magenta: #d91bb8;
+    --brand-violet: #781ef4;
+    --brand-indigo: #5c17eb;
+  }
+
+  html {
+    background-color: #07040f;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #07040f;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Signature gradients */
+.text-brand-gradient {
+  background: linear-gradient(92deg, #f52aa1 0%, #c637ff 52%, #8645ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(90deg, #ec1892 0%, #ad1df4 54%, #6a1ff5 100%);
+  box-shadow:
+    0 10px 30px -8px rgba(236, 24, 146, 0.55),
+    0 0 22px -6px rgba(122, 30, 244, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 14px 36px -6px rgba(236, 24, 146, 0.7),
+    0 0 30px -4px rgba(122, 30, 244, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary-gradient:active {
+  transform: translateY(0);
+}
+
+.btn-secondary-glass {
+  background: rgba(15, 9, 31, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-secondary-glass:hover {
+  transform: translateY(-2px);
+  background: rgba(34, 18, 66, 0.8);
+  border-color: rgba(236, 24, 146, 0.65);
+  box-shadow: 0 10px 26px -10px rgba(164, 54, 255, 0.45);
+}
+
+.card-glass {
+  background: linear-gradient(180deg, rgba(25, 13, 49, 0.78) 0%, rgba(13, 7, 28, 0.88) 100%);
+  border: 1px solid rgba(155, 84, 255, 0.2);
+  box-shadow:
+    0 16px 40px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(196, 148, 255, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.service-card {
+  background: linear-gradient(180deg, rgba(26, 13, 52, 0.8) 0%, rgba(14, 7, 30, 0.92) 100%);
+  border: 1px solid rgba(155, 84, 255, 0.19);
+  box-shadow:
+    0 12px 32px -20px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(206, 152, 255, 0.1);
+  transition: transform 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease, background 0.26s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(236, 24, 146, 0.48);
+  box-shadow:
+    0 20px 44px -18px rgba(154, 43, 255, 0.36),
+    0 0 28px -10px rgba(236, 24, 146, 0.28),
+    inset 0 1px 0 rgba(255, 180, 232, 0.22);
+}
+
+.cta-banner-gradient {
+  background: linear-gradient(96deg, #6217f1 0%, #9b1be8 52%, #ec178e 100%);
+  box-shadow:
+    0 24px 60px -18px rgba(173, 25, 212, 0.55),
+    0 0 40px -12px rgba(236, 24, 146, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.neon-icon-halo {
+  background: radial-gradient(circle, rgba(164, 52, 255, 0.34) 0%, rgba(236, 24, 146, 0.12) 48%, transparent 72%);
+}
+
+.step-orb {
+  background: radial-gradient(circle at 50% 35%, rgba(154, 56, 255, 0.32) 0%, rgba(28, 12, 58, 0.9) 68%, rgba(15, 7, 32, 0.96) 100%);
+  border: 1px solid rgba(190, 108, 255, 0.42);
+  box-shadow:
+    0 0 26px -4px rgba(163, 56, 255, 0.5),
+    inset 0 0 16px rgba(236, 24, 146, 0.2);
+}
+
+.step-badge {
+  background: linear-gradient(135deg, #ec1892 0%, #8224f5 100%);
+  box-shadow: 0 0 14px rgba(236, 24, 146, 0.75);
+}
+
+/* Subtle animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.04);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07040f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b28f5, #ec1892);
+  border-radius: 9999px;
+}
